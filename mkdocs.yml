@@ -1,0 +1,62 @@
+site_name: ML Demo ドキュメント
+site_description: 回帰・分類デモアプリケーションの開発者ドキュメント
+site_url: http://localhost:8502
+
+theme:
+  name: material
+  language: ja
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-7
+        name: ダークモードに切り替え
+    - scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-4
+        name: ライトモードに切り替え
+  features:
+    - navigation.instant
+    - navigation.tracking
+    - navigation.sections
+    - navigation.expand
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+
+markdown_extensions:
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - admonition
+  - pymdownx.details
+  - tables
+  - toc:
+      permalink: true
+
+nav:
+  - ホーム: index.md
+  - モデル仕様:
+    - 概要: models/README.md
+    - 線形回帰: models/LINEAR_REGRESSION.md
+    - ロジスティック回帰: models/LOGISTIC_REGRESSION.md
+    - LightGBM: models/LIGHTGBM.md
+  - 開発者ガイド:
+    - 設計仕様: DESIGN_SPEC.md
+    - 開発者ガイド: DEVELOPER_GUIDE.md
+    - モデル拡張ガイド: MODEL_EXTENSION_GUIDE.md
+    - データ処理: DATA_PROCESSING.md
+
+plugins:
+  - search:
+      lang: ja
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/

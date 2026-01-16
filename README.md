@@ -1,36 +1,140 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 回帰・分類デモ
 
-## Getting Started
+機械学習による住宅価格予測のデモアプリケーション。
 
-First, run the development server:
+## 技術スタック
+
+- **フロントエンド**: Streamlit
+- **バックエンド**: FastAPI (オプション)
+- **データベース**: Supabase
+- **機械学習**: scikit-learn, LightGBM
+- **可視化**: Plotly, Matplotlib
+- **ドキュメント**: MkDocs (Material テーマ)
+
+## セットアップ
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cd backend
+
+# 仮想環境の作成
+uv venv
+source .venv/bin/activate  # Windows: .venv\Scripts\activate
+
+# 依存関係のインストール
+uv pip install -r requirements.txt
+uv pip install streamlit plotly
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 起動方法
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Streamlit (推奨)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+cd backend
+.venv/bin/streamlit run streamlit_app.py --server.port 8501
+```
 
-## Learn More
+ブラウザで http://localhost:8501 にアクセス
 
-To learn more about Next.js, take a look at the following resources:
+### FastAPI (オプション)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+cd backend
+uv run uvicorn app.main:app --reload --port 8000
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+API ドキュメント: http://localhost:8000/docs
 
-## Deploy on Vercel
+## 機能
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+| タブ | 機能 |
+|------|------|
+| 📁 データ | サンプルデータ読み込み、CSVアップロード |
+| 📈 可視化 | 散布図、相関係数、ヒートマップ |
+| 🤖 モデル学習 | 特徴量選択、学習実行、結果表示 |
+| 🔮 予測 | 入力値から住宅価格を予測 |
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## データセット
+
+California Housing Dataset (scikit-learn)
+
+| 特徴量 | 説明 |
+|--------|------|
+| MedInc | 世帯収入の中央値 |
+| HouseAge | 住宅の築年数 |
+| AveRooms | 平均部屋数 |
+| AveBedrms | 平均寝室数 |
+| Population | 人口 |
+| AveOccup | 平均世帯人数 |
+| Latitude | 緯度 |
+| Longitude | 経度 |
+| **PRICE** | **住宅価格（目的変数）** |
+
+## 開発者ドキュメント (MkDocs)
+
+### 起動方法
+
+```bash
+# プロジェクトルートで実行
+source backend/.venv/bin/activate
+mkdocs serve -a localhost:8502
+```
+
+### アクセス
+
+| URL | 説明 |
+|-----|------|
+| http://localhost:8502 | MkDocs 直接アクセス |
+| http://localhost:8501/?devdocs | Streamlit 内に埋め込み表示 |
+
+> `?devdocs` は開発者向けの隠しパラメータです
+
+### ドキュメント内容
+
+- **モデル仕様**: 線形回帰、ロジスティック回帰、LightGBM
+- **開発者ガイド**: 設計仕様、モデル拡張ガイド、データ処理
+
+## ディレクトリ構成
+
+```
+.
+├── backend/
+│   ├── streamlit_app.py      # Streamlit アプリ
+│   ├── setup_db.py           # DBセットアップスクリプト
+│   ├── app/
+│   │   ├── main.py           # FastAPI エントリーポイント
+│   │   ├── core/             # 設定・DB接続
+│   │   ├── routers/          # APIエンドポイント
+│   │   ├── schemas/          # Pydanticスキーマ
+│   │   └── services/         # ビジネスロジック
+│   └── requirements.txt
+├── supabase/
+│   └── migrations/           # DBマイグレーション
+├── docs/
+│   ├── index.md              # ドキュメントホーム
+│   ├── models/               # モデル仕様書
+│   └── *.md                  # 開発者ガイド
+└── mkdocs.yml                # MkDocs設定
+```
+
+## Supabase ローカル環境 (オプション)
+
+```bash
+# Supabase CLI が必要
+supabase start
+```
+
+### ローカル URL 一覧
+
+| サービス | URL |
+|----------|-----|
+| Supabase Studio | http://localhost:54343 |
+| Database (PostgreSQL) | postgresql://postgres:postgres@127.0.0.1:54342/postgres |
+| API | http://localhost:54341 |
+| Inbucket (メール確認) | http://localhost:54344 |
+
+> **設定ファイル**: `supabase/config.toml` でポート番号を変更可能
+
+## ライセンス
+
+MIT
