@@ -92,3 +92,6 @@ out/
 *.key
 credentials.json
 service-account.json
+
+# Sandbox (untracked experiments)
+sandbox/

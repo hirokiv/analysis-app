@@ -12,6 +12,7 @@ CREATE TABLE IF NOT EXISTS app_settings (
 CREATE INDEX IF NOT EXISTS idx_app_settings_key ON app_settings(key);
 
 -- updated_at 自動更新トリガー
+DROP TRIGGER IF EXISTS update_app_settings_updated_at ON app_settings;
 CREATE TRIGGER update_app_settings_updated_at
     BEFORE UPDATE ON app_settings
     FOR EACH ROW

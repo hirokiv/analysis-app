@@ -7,7 +7,7 @@ from lib import (
     get_supabase_client,
     init_session_state,
 )
-from pages import (
+from views import (
     render_data_page,
     render_viz_page,
     render_training_page,
@@ -50,6 +50,12 @@ with st.sidebar:
             ["📁 データ", "📈 可視化", "🤖 モデル学習", "🔮 予測"],
             label_visibility="collapsed"
         )
+
+    st.markdown("---")
+
+    # 他のアプリへのリンク
+    st.markdown("**🔗 その他のツール**")
+    st.page_link("pages/1_cleansing.py", label="Data Cleansing", icon="🧹")
 
     st.markdown("---")
 

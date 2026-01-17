@@ -46,11 +46,20 @@ nav:
     - 線形回帰: models/LINEAR_REGRESSION.md
     - ロジスティック回帰: models/LOGISTIC_REGRESSION.md
     - LightGBM: models/LIGHTGBM.md
+  - クレンジングアプリ:
+    - 初期検討: cleansing/spec_draft.md
+    - 実装仕様: cleansing/IMPLEMENTATION_SPEC.md
+    - 詳細設計:
+      - DB層設計: cleansing/design/01_DATABASE.md
+      - 変換操作仕様: cleansing/design/02_TRANSFORMS.md
+      - ドリフト検出仕様: cleansing/design/03_DRIFT_DETECTION.md
+      - UI設計: cleansing/design/04_UI_COMPONENTS.md
+  - プロトタイピング:
+    - 設計仕様: prototyping/DESIGN_SPEC.md
   - 開発者ガイド:
-    - 設計仕様: DESIGN_SPEC.md
-    - 開発者ガイド: DEVELOPER_GUIDE.md
-    - モデル拡張ガイド: MODEL_EXTENSION_GUIDE.md
-    - データ処理: DATA_PROCESSING.md
+    - 開発者ガイド: developer/DEVELOPER_GUIDE.md
+    - モデル拡張ガイド: developer/MODEL_EXTENSION_GUIDE.md
+    - データ処理: developer/DATA_PROCESSING.md
 
 plugins:
   - search:
