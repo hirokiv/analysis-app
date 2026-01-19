@@ -1,0 +1,1 @@
+"""Ratebook Tests"""

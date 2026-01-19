@@ -25,6 +25,7 @@ dependencies = [
     "setuptools>=80.9.0",
     "openpyxl>=3.1.5",
     "xlrd>=2.0.2",
+    "evidently>=0.7.20",
 ]
 
 [project.optional-dependencies]
