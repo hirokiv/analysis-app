@@ -34,11 +34,17 @@ markdown_extensions:
   - pymdownx.superfences
   - pymdownx.tabbed:
       alternate_style: true
+  - pymdownx.arithmatex:
+      generic: true
   - admonition
   - pymdownx.details
   - tables
   - toc:
       permalink: true
+
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
 
 nav:
   - ホーム: index.md
@@ -61,6 +67,7 @@ nav:
       - 変換操作仕様: cleansing/design/02_TRANSFORMS.md
       - ドリフト検出仕様: cleansing/design/03_DRIFT_DETECTION.md
       - UI設計: cleansing/design/04_UI_COMPONENTS.md
+      - テスト仕様: cleansing/design/05_PYTEST_SPECS.md
   - Ratebook最適化:
     - 実装仕様: ratebook/0_specification.md
     - 最適化仕様: ratebook/1_optimization_spec.md

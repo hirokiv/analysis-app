@@ -290,7 +290,7 @@ uv pip show streamlit
 
 ## 関連ドキュメント
 
-- [設計仕様書](./DESIGN_SPEC.md)
+- [設計仕様書](../prototyping/DESIGN_SPEC.md)
 - [モデル拡張ガイド](./MODEL_EXTENSION_GUIDE.md)
 - [データ処理ガイド](./DATA_PROCESSING.md)
 

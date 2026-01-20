@@ -347,7 +347,7 @@ if selected_model_type == "lightgbm":
 
 ## 関連ドキュメント
 
-- [設計仕様書](./DESIGN_SPEC.md)
+- [設計仕様書](../prototyping/DESIGN_SPEC.md)
 - [開発者ガイド](./DEVELOPER_GUIDE.md)
 - [データ処理ガイド](./DATA_PROCESSING.md)
 
