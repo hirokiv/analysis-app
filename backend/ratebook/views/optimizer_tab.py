@@ -1168,65 +1168,44 @@ def _render_optimization_result():
     st.markdown("---")
     st.markdown("**最適化されたレート係数**")
 
-    # V2では各因子の最初のカテゴリが基準（θ=0, rate=1.0に固定）
-    # 基準カテゴリのインデックスを特定
+    # 各カテゴリの初期値からの変化率を計算
     ratebook = st.session_state.ratebook
     pricing_engine = PricingEngine(ratebook)
     initial_rates = pricing_engine.get_rate_vector()
-
-    # 各因子の基準カテゴリ（最初のカテゴリ）を特定
-    reference_indices = set()
-    idx = 0
-    for factor in ratebook.factors:
-        reference_indices.add(idx)  # 最初のカテゴリが基準
-        idx += len(factor.categories)
 
     comparison_data = []
     for i, name in enumerate(result.rate_names):
         initial = initial_rates[i]
         optimized = result.optimized_rates[i]
-        is_reference = i in reference_indices
-
-        if is_reference:
-            # 基準カテゴリ: θ=0に固定されるため、rate=1.0になる
-            # 変化率は「基準」と表示
-            change = np.nan
-            status = "📌 基準"
-        else:
-            change = (optimized - initial) / initial * 100
-            status = ""
+        # 各カテゴリの初期値からの変化率を計算
+        change = (optimized - initial) / initial * 100
 
         comparison_data.append({
             "Factor_Category": name,
             "Initial": initial,
             "Optimized": optimized,
             "Change (%)": change,
-            "Status": status,
         })
 
     comparison_df = pd.DataFrame(comparison_data)
 
-    # 基準カテゴリの説明
-    st.caption("📌 基準カテゴリは最適化時に rate=1.0 に正規化されます（価格計算の相対基準）")
-
     col1, col2 = st.columns([1, 1])
 
     with col1:
-        # テーブル表示（Status列は非表示）
-        display_df = comparison_df[["Factor_Category", "Initial", "Optimized", "Change (%)"]].copy()
+        # テーブル表示
         st.dataframe(
-            display_df.style.format({
+            comparison_df.style.format({
                 "Initial": "{:.3f}",
                 "Optimized": "{:.3f}",
-                "Change (%)": lambda x: "📌 基準" if pd.isna(x) else f"{x:+.1f}%",
+                "Change (%)": "{:+.1f}%",
             }),
             use_container_width=True,
             hide_index=True,
         )
 
     with col2:
-        # 変化率チャート（基準カテゴリを除外）
-        chart_df = comparison_df[comparison_df["Status"] == ""].copy()
+        # 変化率チャート
+        chart_df = comparison_df.copy()
         fig = px.bar(
             chart_df,
             x="Change (%)",

@@ -97,8 +97,8 @@ class RatebookOptimizerV2:
                 "rates": factor.rates,
             })
 
-        # RateIndexer（基準カテゴリは最初のカテゴリ）
-        rate_indexer = RateIndexer(factors, reference_strategy="first")
+        # RateIndexer（基準カテゴリはrate=1.0のカテゴリ、なければ最初のカテゴリ）
+        rate_indexer = RateIndexer(factors, reference_strategy="rate_one")
 
         # SparsePricingEngine
         sparse_pricing = SparsePricingEngine(
