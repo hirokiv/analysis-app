@@ -117,47 +117,49 @@
 ### 3.1 ER図
 
 ```
-┌──────────────────┐       ┌──────────────────┐
-│     datasets     │       │   dataset_files  │
-├──────────────────┤       ├──────────────────┤
-│ id (PK)          │◄──────│ dataset_id (FK)  │
-│ name             │       │ id (PK)          │
-│ description      │       │ storage_path     │
-│ source_module    │       │ file_type        │
-│ row_count        │       │ size_bytes       │
-│ column_names     │       └──────────────────┘
-│ created_at       │
-│ created_by       │
-└────────┬─────────┘
-         │
-         │ 1:N
-         ▼
-┌──────────────────┐       ┌──────────────────┐
-│      models      │       │   model_files    │
-├──────────────────┤       ├──────────────────┤
-│ id (PK)          │◄──────│ model_id (FK)    │
-│ name             │       │ id (PK)          │
-│ model_type       │       │ storage_path     │
-│ task_type        │       │ format           │
-│ features         │       └──────────────────┘
-│ metrics          │
-│ dataset_id (FK)  │───────► datasets.id
-│ created_at       │
-│ created_by       │
-└────────┬─────────┘
-         │
-         │ 1:N
-         ▼
-┌──────────────────────────┐
-│  optimization_results    │
-├──────────────────────────┤
-│ id (PK)                  │
-│ model_id (FK)            │
-│ config                   │
-│ results                  │
-│ created_at               │
-└──────────────────────────┘
+┌────────────────────────┐       ┌──────────────────────────┐
+│    stored_datasets     │       │   stored_dataset_files   │
+├────────────────────────┤       ├──────────────────────────┤
+│ id (PK)                │◄──────│ dataset_id (FK)          │
+│ name                   │       │ id (PK)                  │
+│ description            │       │ storage_path             │
+│ source_module          │       │ file_type                │
+│ row_count              │       │ size_bytes               │
+│ column_names           │       └──────────────────────────┘
+│ created_at             │
+│ created_by             │
+└────────────┬───────────┘
+             │
+             │ 1:N
+             ▼
+┌────────────────────────┐       ┌──────────────────────────┐
+│     stored_models      │       │   stored_model_files     │
+├────────────────────────┤       ├──────────────────────────┤
+│ id (PK)                │◄──────│ model_id (FK)            │
+│ name                   │       │ id (PK)                  │
+│ model_type             │       │ storage_path             │
+│ task_type              │       │ format                   │
+│ features               │       └──────────────────────────┘
+│ metrics                │
+│ dataset_id (FK)        │───────► stored_datasets.id
+│ created_at             │
+│ created_by             │
+└────────────┬───────────┘
+             │
+             │ 1:N
+             ▼
+┌──────────────────────────────────┐
+│  stored_optimization_results     │
+├──────────────────────────────────┤
+│ id (PK)                          │
+│ model_id (FK)                    │
+│ config                           │
+│ results                          │
+│ created_at                       │
+└──────────────────────────────────┘
 ```
+
+> **Note**: テーブル名は `stored_` プレフィックスを使用（既存テーブルとの競合回避）
 
 ### 3.2 テーブル定義
 

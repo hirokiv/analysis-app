@@ -36,14 +36,30 @@ cd backend
 
 ブラウザで http://localhost:8501 にアクセス
 
-### FastAPI (オプション)
+### FastAPI
 
 ```bash
 cd backend
+make api
+# または
 uv run uvicorn app.main:app --reload --port 8000
 ```
 
-API ドキュメント: http://localhost:8000/docs
+| URL | 説明 |
+|-----|------|
+| http://localhost:8000/docs | Swagger UI |
+| http://localhost:8000/redoc | ReDoc |
+
+#### 主要エンドポイント
+
+| エンドポイント | 説明 |
+|---------------|------|
+| `GET /api/datasets` | データセット一覧 |
+| `POST /api/datasets` | データセットアップロード |
+| `GET /api/models` | モデル一覧 |
+| `POST /api/models` | モデルアップロード |
+
+詳細: [API Reference](docs/api/index.md)
 
 ## 機能
 

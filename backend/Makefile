@@ -1,10 +1,14 @@
 # Backend Makefile
 
-.PHONY: run run-all test clean migrate migrate-list migrate-push docs docs-build
+.PHONY: run run-all api test clean migrate migrate-list migrate-push docs docs-build
 
 # デフォルト: アプリ起動
 run:
 	uv run streamlit run streamlit_app.py
+
+# FastAPI サーバー起動
+api:
+	uv run uvicorn app.main:app --reload --port 8000
 
 # 両方同時起動 (Streamlit + MkDocs)
 run-all:
@@ -60,6 +64,7 @@ install:
 help:
 	@echo "使用可能なコマンド:"
 	@echo "  make run           - Streamlit アプリ起動 (ポート8501)"
+	@echo "  make api           - FastAPI サーバー起動 (ポート8000)"
 	@echo "  make run-all       - Streamlit + MkDocs 両方起動"
 	@echo "  make docs          - MkDocs ドキュメント起動 (ポート8080)"
 	@echo "  make docs-build    - ドキュメントビルド (site/)"
@@ -71,5 +76,6 @@ help:
 	@echo "  make supabase-start- Supabase ローカル起動"
 	@echo ""
 	@echo "ポート割り当て:"
+	@echo "  8000 - FastAPI (make api)"
 	@echo "  8501 - Streamlit (make run)"
 	@echo "  8080 - MkDocs (make docs)"

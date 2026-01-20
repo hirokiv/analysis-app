@@ -26,6 +26,7 @@ dependencies = [
     "openpyxl>=3.1.5",
     "xlrd>=2.0.2",
     "evidently>=0.7.20",
+    "python-multipart>=0.0.21",
 ]
 
 [project.optional-dependencies]

@@ -42,6 +42,12 @@ markdown_extensions:
 
 nav:
   - ホーム: index.md
+  - API Reference:
+    - 概要: api/index.md
+    - Datasets API: api/datasets.md
+    - Models API: api/models.md
+  - 設計ドキュメント:
+    - データアーキテクチャ: design/api_data_architecture.md
   - モデル仕様:
     - 概要: models/README.md
     - 線形回帰: models/LINEAR_REGRESSION.md

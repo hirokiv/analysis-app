@@ -1,0 +1,414 @@
+{
+	"info": {
+		"_postman_id": "ml-demo-api-collection",
+		"name": "ML Demo API",
+		"description": "ML Demo API - Dataset & Model Management",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8000",
+			"type": "string"
+		}
+	],
+	"item": [
+		{
+			"name": "Health",
+			"item": [
+				{
+					"name": "Health Check",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/health",
+							"host": ["{{baseUrl}}"],
+							"path": ["health"]
+						}
+					}
+				},
+				{
+					"name": "Root",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/",
+							"host": ["{{baseUrl}}"],
+							"path": [""]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Datasets",
+			"item": [
+				{
+					"name": "List Datasets",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/datasets?limit=50&offset=0",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "datasets"],
+							"query": [
+								{
+									"key": "source_module",
+									"value": "upload",
+									"disabled": true
+								},
+								{
+									"key": "limit",
+									"value": "50"
+								},
+								{
+									"key": "offset",
+									"value": "0"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Upload Dataset (CSV)",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "file",
+									"type": "file",
+									"src": ""
+								},
+								{
+									"key": "name",
+									"value": "my_dataset",
+									"type": "text"
+								},
+								{
+									"key": "description",
+									"value": "Sample dataset",
+									"type": "text"
+								},
+								{
+									"key": "source_module",
+									"value": "upload",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/datasets",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "datasets"]
+						}
+					}
+				},
+				{
+					"name": "Get Dataset Metadata",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/datasets/:id",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "datasets", ":id"],
+							"variable": [
+								{
+									"key": "id",
+									"value": "dataset-uuid-here"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Download Dataset (Parquet)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/datasets/:id/download?format=parquet",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "datasets", ":id", "download"],
+							"query": [
+								{
+									"key": "format",
+									"value": "parquet"
+								}
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "dataset-uuid-here"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Download Dataset (CSV)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/datasets/:id/download?format=csv",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "datasets", ":id", "download"],
+							"query": [
+								{
+									"key": "format",
+									"value": "csv"
+								}
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "dataset-uuid-here"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Update Dataset",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"updated_name\",\n    \"description\": \"Updated description\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/datasets/:id",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "datasets", ":id"],
+							"variable": [
+								{
+									"key": "id",
+									"value": "dataset-uuid-here"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Delete Dataset",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/datasets/:id",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "datasets", ":id"],
+							"variable": [
+								{
+									"key": "id",
+									"value": "dataset-uuid-here"
+								}
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Models",
+			"item": [
+				{
+					"name": "List Models",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/models?limit=50&offset=0",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "models"],
+							"query": [
+								{
+									"key": "model_type",
+									"value": "linear_regression",
+									"disabled": true
+								},
+								{
+									"key": "task_type",
+									"value": "regression",
+									"disabled": true
+								},
+								{
+									"key": "limit",
+									"value": "50"
+								},
+								{
+									"key": "offset",
+									"value": "0"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Upload Model",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "file",
+									"type": "file",
+									"src": ""
+								},
+								{
+									"key": "name",
+									"value": "my_model",
+									"type": "text"
+								},
+								{
+									"key": "model_type",
+									"value": "linear_regression",
+									"type": "text"
+								},
+								{
+									"key": "task_type",
+									"value": "regression",
+									"type": "text"
+								},
+								{
+									"key": "features",
+									"value": "[\"feature1\", \"feature2\"]",
+									"type": "text"
+								},
+								{
+									"key": "target_column",
+									"value": "target",
+									"type": "text"
+								},
+								{
+									"key": "metrics",
+									"value": "{\"r2\": 0.95}",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/models",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "models"]
+						}
+					}
+				},
+				{
+					"name": "Get Model Metadata",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/models/:id",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "models", ":id"],
+							"variable": [
+								{
+									"key": "id",
+									"value": "model-uuid-here"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Download Model",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/models/:id/download",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "models", ":id", "download"],
+							"variable": [
+								{
+									"key": "id",
+									"value": "model-uuid-here"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Update Model",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"updated_model_name\",\n    \"metrics\": {\"r2\": 0.96}\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/models/:id",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "models", ":id"],
+							"variable": [
+								{
+									"key": "id",
+									"value": "model-uuid-here"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Delete Model",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/models/:id",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "models", ":id"],
+							"variable": [
+								{
+									"key": "id",
+									"value": "model-uuid-here"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Models by Dataset",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/models/by-dataset/:dataset_id",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "models", "by-dataset", ":dataset_id"],
+							"variable": [
+								{
+									"key": "dataset_id",
+									"value": "dataset-uuid-here"
+								}
+							]
+						}
+					}
+				}
+			]
+		}
+	]
+}
