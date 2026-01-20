@@ -95,3 +95,6 @@ service-account.json
 
 # Sandbox (untracked experiments)
 sandbox/
+
+# Claude Code local settings
+.claude/settings.local.json
