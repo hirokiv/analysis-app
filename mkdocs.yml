@@ -61,6 +61,11 @@ nav:
       - 変換操作仕様: cleansing/design/02_TRANSFORMS.md
       - ドリフト検出仕様: cleansing/design/03_DRIFT_DETECTION.md
       - UI設計: cleansing/design/04_UI_COMPONENTS.md
+  - Ratebook最適化:
+    - 実装仕様: ratebook/0_specification.md
+    - 最適化仕様: ratebook/1_optimization_spec.md
+    - ロードマップ: ratebook/2_roadmaps.md
+    - 実装チェックリスト: ratebook/3_implementation_checklist.md
   - ローン最適化:
     - コンセプト: loan/0_concept.md
     - 実装チェックリスト: loan/1_overview_checklists.md

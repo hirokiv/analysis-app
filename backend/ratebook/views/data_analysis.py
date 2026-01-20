@@ -413,6 +413,30 @@ def _render_elasticity_estimation(df: pd.DataFrame):
     """弾力性の推定"""
     st.markdown("### 弾力性の推定")
 
+    # 数式の説明
+    with st.expander("📐 算出根拠（数式）", expanded=False):
+        st.markdown("**ロジスティック回帰モデル**")
+        st.latex(r"P(\text{conversion}=1) = \sigma(\alpha + \beta \cdot \text{price\_ratio}) = \frac{1}{1 + e^{-(\alpha + \beta \cdot \text{price\_ratio})}}")
+
+        st.markdown("**成約確率の価格微分（Marginal Effect）**")
+        st.latex(r"\frac{\partial P}{\partial \text{price\_ratio}} = \beta \cdot P \cdot (1 - P)")
+
+        st.markdown("**価格弾力性（Price Elasticity）**")
+        st.caption("弾力性 = 価格が1%変化したときの成約確率の変化率")
+        st.latex(r"\varepsilon = \frac{\partial P}{\partial \text{price\_ratio}} \cdot \frac{\text{price\_ratio}}{P} = \beta \cdot (1 - P) \cdot \text{price\_ratio}")
+
+        st.markdown("**本画面での算出式**")
+        st.caption("平均点での弾力性を以下の式で計算しています：")
+        st.latex(r"\varepsilon_{\text{mean}} = \beta \cdot P_{\text{mean}} \cdot (1 - P_{\text{mean}}) \cdot \overline{\text{price\_ratio}}")
+
+        st.markdown("""
+        **変数の意味**
+        - $\\alpha$: 切片（intercept）
+        - $\\beta$: 価格係数（price coefficient）- 負の値が期待される
+        - $P$: 成約確率
+        - $\\text{price\\_ratio}$: 価格比率（基準価格との比）
+        """)
+
     from sklearn.linear_model import LogisticRegression
 
     # 単純なロジスティック回帰でprice_ratioの効果を推定
