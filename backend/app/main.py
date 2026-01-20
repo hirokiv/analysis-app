@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from .core.config import get_settings
-from .routers import data, model, predict, datasets, ml_models
+from .routers import datasets, ml_models
 
 settings = get_settings()
 
@@ -20,12 +20,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# ルーター登録（レガシー）
-app.include_router(data.router)
-app.include_router(model.router)
-app.include_router(predict.router)
-
-# ルーター登録（新API - Repository pattern）
+# ルーター登録
 app.include_router(datasets.router)
 app.include_router(ml_models.router)
 

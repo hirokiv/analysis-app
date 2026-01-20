@@ -52,11 +52,7 @@ LarrardのRatebook Optimizationを検証・実装するための**合成デー�
 
 <br>`BaseRate(Score) + random.uniform(-0.02, +0.02)` |
 | `market_rate_spread` | Float | `offered_rate - competitor_rate` (分析用) |
-| **`is_taken`** | Binary | 成約フラグ (0/1)。<br>
-
-<br>ロジスティック関数  に基づき、確率的に1を生成。<br>
-
-<br>※ここで  (感応度) を `loan_purpose` ごとに変えて生成するのがコツ。 |
+| **`is_taken`** | Binary | 成約フラグ (0/1)。ロジスティック関数 $P(\text{take-up}) = \sigma(\beta_0 + \beta_r \cdot r)$ に基づき、確率的に1を生成。※ここで $\beta_r$ (感応度) を `loan_purpose` ごとに変えて生成するのがコツ。 |
 
 ### Dataset B: パフォーマンスデータ (performance.csv)
 

@@ -41,10 +41,12 @@ markdown_extensions:
   - tables
   - toc:
       permalink: true
+  - attr_list
+  - md_in_html
 
 extra_javascript:
   - javascripts/mathjax.js
-  - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
+  - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js
 
 nav:
   - ホーム: index.md
@@ -80,6 +82,7 @@ nav:
     - 数式: loan/3_equation.md
     - 注意事項: loan/5_todos.md
     - API設計: loan/6_api_design.md
+    - 変数定義表: loan/7_variables.md
   - プロトタイピング:
     - 設計仕様: prototyping/DESIGN_SPEC.md
   - 開発者ガイド:

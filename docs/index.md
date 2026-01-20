@@ -4,25 +4,8 @@
 
 ## クイックリンク
 
-<div class="grid cards" markdown>
-
--   :material-chart-line:{ .lg .middle } **モデル仕様**
-
-    ---
-
-    各機械学習モデルの詳細仕様
-
-    [:octicons-arrow-right-24: モデル一覧](models/README.md)
-
--   :material-code-braces:{ .lg .middle } **開発者ガイド**
-
-    ---
-
-    開発・拡張のためのガイド
-
-    [:octicons-arrow-right-24: 開発者ガイド](DEVELOPER_GUIDE.md)
-
-</div>
+- [モデル仕様](models/README.md) - 各機械学習モデルの詳細仕様
+- [開発者ガイド](developer/DEVELOPER_GUIDE.md) - 開発・拡張のためのガイド
 
 ## 利用可能なモデル
 

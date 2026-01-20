@@ -36,12 +36,15 @@ $$
 ### 1.4 制約条件
 
 **境界制約（レート変動幅）：**
+
 $$
 r_j^{(0)} \times (1 - \text{limit}) \leq r_j \leq r_j^{(0)} \times (1 + \text{limit})
 $$
+
 - デフォルト: limit = 0.2（±20%）
 
 **CVR下限制約（ボリューム目標 γ）：**
+
 $$
 \frac{1}{n} \sum_{i=1}^{n} P(\text{conversion}_i) \geq \gamma
 $$

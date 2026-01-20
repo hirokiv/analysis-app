@@ -10,29 +10,39 @@ LarrardのRatebook Optimizationを合成ローンデータ（前回の設計）�
 
 ### 1.1 目的関数：期待純収益の最大化
 
-全対象顧客  に対する、リスク調整後の期待収益（Expected Net Interest Income）の総和を最大化します。
+全対象顧客 $i \in \{1, \ldots, n\}$ に対する、リスク調整後の期待収益（Expected Net Interest Income）の総和を最大化します。
+
+$$
+\max_{\boldsymbol{\rho}} \sum_{i=1}^{n} P(\text{take-up}_i \mid r_i(\boldsymbol{\rho})) \times L_i \times (r_i(\boldsymbol{\rho}) - C_i)
+$$
 
 ここで、各変数の定義は以下の通りです。
 
-* ****: 最適化後の提示金利（Proposed Rate）。
-* ****: 損益分岐点コスト（Hurdle Rate）。
-
-
-* ****: 最適化対象のレートブック係数ベクトル（乗率）。
+* **$r_i(\boldsymbol{\rho})$**: 最適化後の提示金利（Proposed Rate）。
+* **$C_i$**: 損益分岐点コスト（Hurdle Rate）。$C_i = \text{CoF} + \text{PD}_i \times \text{LGD} + \epsilon$
+* **$\boldsymbol{\rho} = (\rho_1, \ldots, \rho_k)$**: 最適化対象のレートブック係数ベクトル（乗率）。
 
 ### 1.2 レートブック構造（価格決定式）
 
 Larrardの手法に従い、基準価格（現行価格やベース価格）に対して、属性ごとの**乗率（Multiplier）**を掛けて最終金利を決定します。
 
-* : 参照金利（現在の提示金利、または標準プライス）。
-* : 属性 （例：信用ランク）の水準 （例：Rank A）に対する係数。初期値はすべて 。
+$$
+r_i(\boldsymbol{\rho}) = r_i^{\text{ref}} \times \prod_{j=1}^{k} \rho_j^{x_{ij}}
+$$
+
+* $r_i^{\text{ref}}$: 参照金利（現在の提示金利、または標準プライス）。
+* $\rho_j$: 属性 $j$（例：信用ランク）の水準（例：Rank A）に対する係数。初期値はすべて $1.0$。
 
 ### 1.3 需要モデル（Demand Function）
 
 金利の変化に対する成約確率の変動をロジスティック回帰モデルで表現します。
 
-* : 金利感応度（通常は負の値）。事前に学習済みモデルから取得して固定します。
-* : 金利以外の属性によるベースの成約スコア。
+$$
+P(\text{take-up}_i \mid r_i) = \sigma(\beta_0 + \beta_r \cdot r_i + \boldsymbol{\beta}_X \cdot \mathbf{X}_i) = \frac{1}{1 + e^{-(\beta_0 + \beta_r r_i + \boldsymbol{\beta}_X \cdot \mathbf{X}_i)}}
+$$
+
+* $\beta_r$: 金利感応度（通常は負の値）。事前に学習済みモデルから取得して固定します。
+* $\beta_0 + \boldsymbol{\beta}_X \cdot \mathbf{X}_i$: 金利以外の属性によるベースの成約スコア。
 
 ---
 
