@@ -61,6 +61,13 @@ nav:
       - 変換操作仕様: cleansing/design/02_TRANSFORMS.md
       - ドリフト検出仕様: cleansing/design/03_DRIFT_DETECTION.md
       - UI設計: cleansing/design/04_UI_COMPONENTS.md
+  - ローン最適化:
+    - コンセプト: loan/0_concept.md
+    - 実装チェックリスト: loan/1_overview_checklists.md
+    - 合成データ仕様: loan/2_synthetic_data.md
+    - 数式: loan/3_equation.md
+    - 注意事項: loan/5_todos.md
+    - API設計: loan/6_api_design.md
   - プロトタイピング:
     - 設計仕様: prototyping/DESIGN_SPEC.md
   - 開発者ガイド:
