@@ -385,22 +385,33 @@ class PrecomputedData:
 
 #### 数式導出
 
-```
-目的関数: L(θ) = -Σᵢ Pᵢ(θ) × (priceᵢ(θ) - costᵢ)
+**目的関数:**
+
+$$
+L(\theta) = -\sum_i P_i(\theta) \times (\text{price}_i(\theta) - \text{cost}_i)
+$$
 
 ここで:
-  Pᵢ(θ) = σ(β₀ + β₁ × price_ratioᵢ(θ))  [成約確率]
-  price_ratioᵢ(θ) = priceᵢ(θ) / ref_priceᵢ
-  priceᵢ(θ) = exp(log_base + Xᵢ @ θ)
 
-勾配の連鎖律:
-  ∂L/∂θⱼ = -Σᵢ [∂Pᵢ/∂θⱼ × marginᵢ + Pᵢ × ∂priceᵢ/∂θⱼ]
+- $P_i(\theta) = \sigma(\beta_0 + \beta_1 \times \text{price\_ratio}_i(\theta))$ （成約確率）
+- $\text{price\_ratio}_i(\theta) = \text{price}_i(\theta) / \text{ref\_price}_i$
+- $\text{price}_i(\theta) = \exp(\log_{\text{base}} + X_i \cdot \theta)$
 
-各偏微分:
-  ∂priceᵢ/∂θⱼ = Xᵢⱼ × priceᵢ
-  ∂Pᵢ/∂θⱼ = Pᵢ × (1-Pᵢ) × β₁ × ∂price_ratioᵢ/∂θⱼ
-           = Pᵢ × (1-Pᵢ) × β₁ × Xᵢⱼ × priceᵢ / ref_priceᵢ
-```
+**勾配の連鎖律:**
+
+$$
+\frac{\partial L}{\partial \theta_j} = -\sum_i \left[ \frac{\partial P_i}{\partial \theta_j} \times \text{margin}_i + P_i \times \frac{\partial \text{price}_i}{\partial \theta_j} \right]
+$$
+
+**各偏微分:**
+
+$$
+\frac{\partial \text{price}_i}{\partial \theta_j} = X_{ij} \times \text{price}_i
+$$
+
+$$
+\frac{\partial P_i}{\partial \theta_j} = P_i (1-P_i) \beta_1 \frac{X_{ij} \times \text{price}_i}{\text{ref\_price}_i}
+$$
 
 ```python
 # backend/ratebook/lib/gradients.py
