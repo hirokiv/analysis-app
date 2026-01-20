@@ -73,7 +73,7 @@ def _render_model_status():
     else:
         st.warning("⚠️ モデルなし")
         st.caption("Model Learningページで学習してください")
-        st.page_link("model_learning.py", label="→ Model Learning", icon="🤖")
+        st.page_link("pages/0_model_learning.py", label="→ Model Learning", icon="🤖")
 
 
 def _render_coefficients_table():

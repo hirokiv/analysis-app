@@ -126,7 +126,7 @@ def render_sidebar():
         # 他のアプリへのリンク
         st.markdown("**🔗 その他のツール**")
         st.page_link("pages/1_cleansing.py", label="Data Cleansing", icon="🧹")
-        st.page_link("model_learning.py", label="Model Learning", icon="🤖")
+        st.page_link("pages/0_model_learning.py", label="Model Learning", icon="🤖")
 
         st.divider()
 

@@ -14,6 +14,8 @@ from lib import (
     save_session_to_supabase,
     load_app_setting,
     save_app_setting,
+)
+from model_learning.lib import (
     create_model,
     train_model,
 )
@@ -287,7 +289,10 @@ def _render_training_results():
     result_task_type = result.get("task_type", "regression")
 
     st.subheader("学習結果")
-    st.caption(f"訓練データ: {result['train_size']}件 / 検証データ: {result['test_size']}件")
+    train_size = result.get('train_size', '?')
+    test_size = result.get('test_size', '?')
+    if train_size != '?' and test_size != '?':
+        st.caption(f"訓練データ: {train_size}件 / 検証データ: {test_size}件")
 
     if result_task_type == "regression":
         _render_regression_metrics(result)

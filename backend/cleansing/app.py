@@ -344,7 +344,7 @@ def render_sidebar():
 
         # メインアプリへのリンク
         st.markdown("**🔗 その他のツール**")
-        st.page_link("model_learning.py", label="Model Learning", icon="🤖")
+        st.page_link("pages/0_model_learning.py", label="Model Learning", icon="🤖")
         st.page_link("pages/2_ratebook.py", label="Ratebook Optimization", icon="📊")
 
         st.divider()

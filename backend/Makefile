@@ -1,10 +1,24 @@
 # Backend Makefile
 
-.PHONY: run test clean migrate migrate-list migrate-push
+.PHONY: run run-all test clean migrate migrate-list migrate-push docs docs-build
 
 # デフォルト: アプリ起動
 run:
-	uv run streamlit run model_learning.py
+	uv run streamlit run streamlit_app.py
+
+# 両方同時起動 (Streamlit + MkDocs)
+run-all:
+	@echo "Starting Streamlit (8501) and MkDocs (8080)..."
+	@uv run mkdocs serve -f ../mkdocs.yml &
+	@uv run streamlit run streamlit_app.py
+
+# ドキュメントサーバー起動 (ポート8080)
+docs:
+	uv run mkdocs serve -f ../mkdocs.yml
+
+# ドキュメントビルド
+docs-build:
+	uv run mkdocs build -f ../mkdocs.yml
 
 # テスト実行
 test:
@@ -45,10 +59,17 @@ install:
 # ヘルプ
 help:
 	@echo "使用可能なコマンド:"
-	@echo "  make run          - Streamlit アプリ起動"
-	@echo "  make test         - テスト実行"
-	@echo "  make install      - 依存関係インストール"
-	@echo "  make migrate      - マイグレーション実行 (リモート)"
-	@echo "  make migrate-list - マイグレーション一覧"
-	@echo "  make migrate-local- ローカルDBへマイグレーション"
-	@echo "  make supabase-start - Supabase ローカル起動"
+	@echo "  make run           - Streamlit アプリ起動 (ポート8501)"
+	@echo "  make run-all       - Streamlit + MkDocs 両方起動"
+	@echo "  make docs          - MkDocs ドキュメント起動 (ポート8080)"
+	@echo "  make docs-build    - ドキュメントビルド (site/)"
+	@echo "  make test          - テスト実行"
+	@echo "  make install       - 依存関係インストール"
+	@echo "  make migrate       - マイグレーション実行 (リモート)"
+	@echo "  make migrate-list  - マイグレーション一覧"
+	@echo "  make migrate-local - ローカルDBへマイグレーション"
+	@echo "  make supabase-start- Supabase ローカル起動"
+	@echo ""
+	@echo "ポート割り当て:"
+	@echo "  8501 - Streamlit (make run)"
+	@echo "  8080 - MkDocs (make docs)"

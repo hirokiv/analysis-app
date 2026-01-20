@@ -7,7 +7,8 @@ import numpy as np
 import plotly.graph_objects as go
 from sklearn.model_selection import train_test_split
 
-from lib import save_session_to_supabase, predict_single
+from lib import save_session_to_supabase
+from model_learning.lib import predict_single
 
 
 def render_prediction_page():

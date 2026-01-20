@@ -75,17 +75,24 @@ California Housing Dataset (scikit-learn)
 ### 起動方法
 
 ```bash
-# プロジェクトルートで実行
-source backend/.venv/bin/activate
-mkdocs serve -a localhost:8502
+# backendディレクトリで実行
+cd backend
+make docs
 ```
 
 ### アクセス
 
 | URL | 説明 |
 |-----|------|
-| http://localhost:8502 | MkDocs 直接アクセス |
+| http://localhost:8080 | MkDocs 直接アクセス |
 | http://localhost:8501/?devdocs | Streamlit 内に埋め込み表示 |
+
+### ポート割り当て
+
+| ポート | サービス |
+|--------|----------|
+| 8501 | Streamlit (`make run`) |
+| 8080 | MkDocs (`make docs`) |
 
 > `?devdocs` は開発者向けの隠しパラメータです
 

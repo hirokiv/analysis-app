@@ -1,6 +1,7 @@
 site_name: ML Demo ドキュメント
 site_description: 回帰・分類デモアプリケーションの開発者ドキュメント
-site_url: http://localhost:8502
+site_url: http://localhost:8080
+dev_addr: 127.0.0.1:8080
 
 theme:
   name: material

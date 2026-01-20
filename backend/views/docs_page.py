@@ -6,8 +6,8 @@ import streamlit as st
 
 def render_docs_page():
     """ドキュメントページをレンダリング"""
-    # MkDocsサーバーのURL（ポート8502で起動）
-    MKDOCS_URL = "http://localhost:8502"
+    # MkDocsサーバーのURL（ポート8080で起動）
+    MKDOCS_URL = "http://localhost:8080"
 
     st.markdown(
         f"""
@@ -24,4 +24,4 @@ def render_docs_page():
         unsafe_allow_html=True
     )
 
-    st.caption("💡 MkDocsサーバーが起動していない場合: `cd .. && .venv/bin/mkdocs serve -a localhost:8502`")
+    st.caption("💡 MkDocsサーバーが起動していない場合: `make docs` (backend/ディレクトリで実行)")

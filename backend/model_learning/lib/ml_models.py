@@ -11,7 +11,7 @@ from sklearn.metrics import (
 )
 from lightgbm import LGBMRegressor, LGBMClassifier
 
-from .constants import DEFAULT_LGB_PARAMS
+from lib.constants import DEFAULT_LGB_PARAMS
 
 
 def create_model(model_type: str, lgb_params: dict = None):
