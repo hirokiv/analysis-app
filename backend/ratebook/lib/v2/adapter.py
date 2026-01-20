@@ -212,6 +212,8 @@ class RatebookOptimizerV2:
             "optimized_price_ratios": optimized_price_ratio.tolist(),
             "volume_target": precomputed.target_volume,
             "initial_cvr": v2_result.initial_cvr,
+            # 初期レート係数（Export用）
+            "initial_rates": initial_rates.tolist(),
         })
 
         return OptimizationResult(

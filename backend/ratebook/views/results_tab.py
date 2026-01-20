@@ -728,6 +728,7 @@ def _export_summary_csv(result: OptimizationResult):
     df = pd.DataFrame(summary_data)
     csv = df.to_csv(index=False)
 
+    # ダウンロードボタンを先に表示
     st.download_button(
         label="⬇️ ダウンロード",
         data=csv,
@@ -735,12 +736,23 @@ def _export_summary_csv(result: OptimizationResult):
         mime="text/csv",
     )
 
+    # UI上でrawデータを表示
+    with st.expander("📋 Raw CSV データ"):
+        st.dataframe(df, use_container_width=True, hide_index=True)
+
 
 def _export_rates_csv(result: OptimizationResult):
     """レート比較CSVをエクスポート"""
-    ratebook = st.session_state.ratebook
-    pricing_engine = PricingEngine(ratebook)
-    initial_rates = pricing_engine.get_rate_vector()
+    import numpy as np
+
+    # debug_infoから初期レートを取得（ratebookは適用後で変更されている可能性があるため）
+    if hasattr(result, 'debug_info') and result.debug_info and 'initial_rates' in result.debug_info:
+        initial_rates = np.array(result.debug_info['initial_rates'])
+    else:
+        # フォールバック: ratebookから取得
+        ratebook = st.session_state.ratebook
+        pricing_engine = PricingEngine(ratebook)
+        initial_rates = pricing_engine.get_rate_vector()
 
     data = []
     for i, name in enumerate(result.rate_names):
@@ -754,12 +766,25 @@ def _export_rates_csv(result: OptimizationResult):
     df = pd.DataFrame(data)
     csv = df.to_csv(index=False)
 
+    # ダウンロードボタンを先に表示
     st.download_button(
         label="⬇️ ダウンロード",
         data=csv,
         file_name="rate_comparison.csv",
         mime="text/csv",
     )
+
+    # UI上でrawデータを表示
+    with st.expander("📋 Raw CSV データ"):
+        st.dataframe(
+            df.style.format({
+                "Initial": "{:.3f}",
+                "Optimized": "{:.3f}",
+                "Change (%)": "{:+.1f}%",
+            }),
+            use_container_width=True,
+            hide_index=True,
+        )
 
 
 def _export_optimized_ratebook_json(result: OptimizationResult):
@@ -773,12 +798,13 @@ def _export_optimized_ratebook_json(result: OptimizationResult):
     pricing_engine.set_rate_vector(result.optimized_rates)
 
     # エクスポート
-    rb_dict = ratebook.to_dict()
+    rb_dict = _to_native(ratebook.to_dict())
     rb_dict["optimization_applied"] = True
-    rb_dict["optimization_margin_improvement_pct"] = result.margin_improvement_pct
+    rb_dict["optimization_margin_improvement_pct"] = _to_native(result.margin_improvement_pct)
 
     json_str = json.dumps(rb_dict, indent=2, ensure_ascii=False)
 
+    # ダウンロードボタンを先に表示
     st.download_button(
         label="⬇️ ダウンロード",
         data=json_str,
@@ -786,35 +812,63 @@ def _export_optimized_ratebook_json(result: OptimizationResult):
         mime="application/json",
     )
 
+    # UI上でrawデータを表示
+    with st.expander("📋 Raw JSON データ"):
+        st.code(json_str, language="json")
+
+
+def _to_native(obj):
+    """numpy型をPythonネイティブ型に変換"""
+    import numpy as np
+
+    if isinstance(obj, (np.bool_, np.generic)):
+        return obj.item()
+    if isinstance(obj, np.ndarray):
+        return obj.tolist()
+    if isinstance(obj, dict):
+        return {k: _to_native(v) for k, v in obj.items()}
+    if isinstance(obj, (list, tuple)):
+        return [_to_native(v) for v in obj]
+    return obj
+
 
 def _export_full_result_json(result: OptimizationResult):
     """全結果データをJSONでエクスポート"""
     import json
 
     result_dict = {
-        "success": result.success,
+        "success": _to_native(result.success),
         "message": result.message,
         "rate_names": result.rate_names,
         "optimized_rates": result.optimized_rates.tolist(),
-        "initial_margin": result.initial_margin,
-        "optimized_margin": result.optimized_margin,
-        "margin_improvement": result.margin_improvement,
-        "margin_improvement_pct": result.margin_improvement_pct,
-        "initial_volume": result.initial_volume,
-        "optimized_volume": result.optimized_volume,
-        "iterations": result.iterations,
+        "initial_margin": _to_native(result.initial_margin),
+        "optimized_margin": _to_native(result.optimized_margin),
+        "margin_improvement": _to_native(result.margin_improvement),
+        "margin_improvement_pct": _to_native(result.margin_improvement_pct),
+        "initial_volume": _to_native(result.initial_volume),
+        "optimized_volume": _to_native(result.optimized_volume),
+        "iterations": _to_native(result.iterations),
     }
 
     # 制約条件も追加
     if "optimization_constraints" in st.session_state:
         constraints = st.session_state.optimization_constraints
-        result_dict["constraints"] = vars(constraints)
+        result_dict["constraints"] = _to_native(vars(constraints))
+
+    # debug_infoも追加（あれば）
+    if hasattr(result, 'debug_info') and result.debug_info:
+        result_dict["debug_info"] = _to_native(result.debug_info)
 
     json_str = json.dumps(result_dict, indent=2, ensure_ascii=False)
 
+    # ダウンロードボタンを先に表示
     st.download_button(
         label="⬇️ ダウンロード",
         data=json_str,
         file_name="optimization_result.json",
         mime="application/json",
     )
+
+    # UI上でrawデータを表示
+    with st.expander("📋 Raw JSON データ"):
+        st.code(json_str, language="json")
