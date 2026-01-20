@@ -4,7 +4,7 @@
 
 # デフォルト: アプリ起動
 run:
-	uv run streamlit run streamlit_app.py
+	uv run streamlit run model_learning.py
 
 # テスト実行
 test:

@@ -10,9 +10,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from lib import get_supabase_client
-from cleansing.lib import generate_sample_data, RecipeManager, TransformEngine
-from cleansing.lib.database import CleansingDB
-from cleansing.lib.file_reader import (
+from cleansing.lib import generate_sample_data, RecipeManager, TransformEngine, CleansingDB
+from cleansing.lib.data.file_reader import (
     read_file,
     render_file_settings_panel,
     init_file_settings,
@@ -22,6 +21,7 @@ from cleansing.views import (
     render_overview_tab,
     render_workspace_tab,
     render_drift_tab,
+    render_reports_tab,
     render_export_tab,
 )
 from cleansing.tests.conftest import (
@@ -344,7 +344,8 @@ def render_sidebar():
 
         # メインアプリへのリンク
         st.markdown("**🔗 その他のツール**")
-        st.page_link("streamlit_app.py", label="📊 回帰・分類デモ", icon="📊")
+        st.page_link("model_learning.py", label="Model Learning", icon="🤖")
+        st.page_link("pages/2_ratebook.py", label="Ratebook Optimization", icon="📊")
 
         st.divider()
 
@@ -382,10 +383,11 @@ def main():
         return
 
     # タブ
-    tab1, tab2, tab3, tab4 = st.tabs([
+    tab1, tab2, tab3, tab4, tab5 = st.tabs([
         "📊 Overview",
         "🔧 Workspace",
-        "🔍 Drift Detection",
+        "🔍 Drift",
+        "📈 Reports",
         "📥 Export"
     ])
 
@@ -399,6 +401,9 @@ def main():
         render_drift_tab()
 
     with tab4:
+        render_reports_tab()
+
+    with tab5:
         render_export_tab()
 
 
