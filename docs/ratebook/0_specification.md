@@ -41,31 +41,32 @@ ratebook/
 
 価格は、基準価格に対し、各属性に対応するレート係数を乗算して算出する：
 
-```
-P_i = P_base × ∏_j (r_j)^(x_ij)
-```
+$$
+P_i = P_{\text{base}} \times \prod_j (r_j)^{x_{ij}}
+$$
 
-- `P_i`: 顧客 i の価格
-- `P_base`: 基準価格
-- `r_j`: レート係数（因子 j）
-- `x_ij`: ダミー変数（顧客 i が因子 j に該当する場合1、それ以外0）
+- $P_i$: 顧客 i の価格
+- $P_{\text{base}}$: 基準価格
+- $r_j$: レート係数（因子 j）
+- $x_{ij}$: ダミー変数（顧客 i が因子 j に該当する場合1、それ以外0）
 
 **対数変換形式**:
-```
-log(P_i) = log(P_base) + Σ_j x_ij × log(r_j)
-```
+
+$$
+\log(P_i) = \log(P_{\text{base}}) + \sum_j x_{ij} \times \log(r_j)
+$$
 
 ### 2.2 需要モデル (Demand Function)
 
 ロジスティック回帰モデルを使用して成約確率を予測：
 
-```
-P(conversion) = σ(β_0 + β_price × P + Σ β_k × X_k)
-```
+$$
+P(\text{conversion}) = \sigma(\beta_0 + \beta_{\text{price}} \times P + \sum_k \beta_k \times X_k)
+$$
 
-- `σ`: シグモイド関数
-- `β_price`: 価格弾力性係数（通常は負の値）
-- `X_k`: 価格以外の属性（年齢、地域など）
+- $\sigma$: シグモイド関数
+- $\beta_{\text{price}}$: 価格弾力性係数（通常は負の値）
+- $X_k$: 価格以外の属性（年齢、地域など）
 
 **既存のロジスティック回帰モデルとの連携**:
 - `st.session_state.model`: 学習済みモデル
@@ -75,33 +76,39 @@ P(conversion) = σ(β_0 + β_price × P + Σ β_k × X_k)
 
 ポートフォリオ全体の期待マージン（利益）を最大化：
 
-```
-Maximize: Σ_i P(conversion_i) × (P_i - C_i)
-```
+$$
+\text{Maximize: } \sum_i P(\text{conversion}_i) \times (P_i - C_i)
+$$
 
-- `P(conversion_i)`: 顧客 i の成約確率
-- `P_i`: 顧客 i への提示価格
-- `C_i`: 顧客 i のコスト（純保険料）
+- $P(\text{conversion}_i)$: 顧客 i の成約確率
+- $P_i$: 顧客 i への提示価格
+- $C_i$: 顧客 i のコスト（純保険料）
 
 ### 2.4 制約条件 (Constraints)
 
 1. **係数の変動幅制約 (Local Constraints)**:
-   ```
-   r_j_lower ≤ r_j ≤ r_j_upper
-   ```
-   各レート係数は現行値の ±α% 以内に制限
+
+$$
+r_j^{\text{lower}} \leq r_j \leq r_j^{\text{upper}}
+$$
+
+各レート係数は現行値の ±α% 以内に制限
 
 2. **価格の変動幅制約 (Price Bounds)**:
-   ```
-   P_i_lower ≤ P_i ≤ P_i_upper
-   ```
-   個別価格は現行価格の ±β% 以内
+
+$$
+P_i^{\text{lower}} \leq P_i \leq P_i^{\text{upper}}
+$$
+
+個別価格は現行価格の ±β% 以内
 
 3. **ボリューム目標制約 (Volume Target)**:
-   ```
-   Σ_i P(conversion_i) ≥ V_target
-   ```
-   予想契約件数が目標を下回らない
+
+$$
+\sum_i P(\text{conversion}_i) \geq V_{\text{target}}
+$$
+
+予想契約件数が目標を下回らない
 
 ## 3. 実装フェーズ
 
